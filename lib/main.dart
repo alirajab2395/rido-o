@@ -2,13 +2,18 @@
 // Demo OTP code is 1234. Live Google Maps and real SMS OTP need the
 // Maps API key + Firebase phone auth (paid via Blaze) — not live yet.
 import 'package:flutter/material.dart';
+import 'firebase_service.dart';
 import 'models.dart';
 import 'widgets.dart';
 import 'passenger.dart';
 import 'driver.dart';
 import 'admin.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  // No-op until the Firebase project exists (kUseFirebase in
+  // firebase_service.dart). Then it connects real Phone OTP + Firestore.
+  await FirebaseService.ensureInitialized();
   runApp(RidoApp(state: AppState()));
 }
 
@@ -248,22 +253,47 @@ class _OtpScreenState extends State<OtpScreen> {
   String code = '';
   String error = '';
 
-  void _press(String d) {
+  @override
+  void initState() {
+    super.initState();
+    // Real SMS only when the Firebase project is connected; otherwise
+    // the demo code 1234 below stays in use.
+    if (FirebaseService.useFirebase) {
+      FirebaseService.instance.sendOtp(widget.state.userPhone);
+    }
+  }
+
+  Future<void> _press(String d) async {
     if (code.length >= 4) return;
     setState(() {
       code += d;
       error = '';
     });
     if (code.length == 4) {
-      if (code == '1234') {
-        final r = widget.state.role;
-        widget.state.login(r, widget.state.userName, widget.state.userPhone);
-        if (r == 'driver') widget.state.go('registration');
+      bool ok;
+      if (FirebaseService.useFirebase) {
+        ok = await FirebaseService.instance.verifyOtp(code);
+        if (!ok) {
+          setState(() {
+            error = FirebaseService.instance.lastError ??
+                'Wrong code. Try again.';
+            code = '';
+          });
+          return;
+        }
+      } else if (code == '1234') {
+        ok = true;
       } else {
         setState(() {
           error = 'Wrong code. Try again. (Demo code: 1234)';
           code = '';
         });
+        return;
+      }
+      if (ok) {
+        final r = widget.state.role;
+        widget.state.login(r, widget.state.userName, widget.state.userPhone);
+        if (r == 'driver') widget.state.go('registration');
       }
     }
   }
@@ -326,7 +356,18 @@ class _OtpScreenState extends State<OtpScreen> {
                       children: [
                         for (final d in ['1', '2', '3', '4', '5', '6', '7', '8', '9'])
                           _key(d, () => _press(d)),
-                        TextButton(onPressed: () {}, child: const Text('Resend', style: TextStyle(color: Color(yellow)))),
+                        TextButton(
+                            onPressed: () {
+                              if (FirebaseService.useFirebase) {
+                                FirebaseService.instance
+                                    .sendOtp(widget.state.userPhone);
+                                setState(() {
+                                  error = 'New code sent.';
+                                  code = '';
+                                });
+                              }
+                            },
+                            child: const Text('Resend', style: TextStyle(color: Color(yellow)))),
                         _key('0', () => _press('0')),
                         IconButton(
                           icon: const Icon(Icons.backspace, color: Colors.white),
@@ -337,8 +378,11 @@ class _OtpScreenState extends State<OtpScreen> {
                       ],
                     ),
                     const SizedBox(height: 12),
-                    const Text('Demo code: 1234 (real SMS OTP comes via Firebase, paid through Blaze)',
-                        textAlign: TextAlign.center, style: TextStyle(color: Colors.white38, fontSize: 12)),
+                    FirebaseService.useFirebase
+                        ? const Text('Enter the 4-digit code sent by SMS',
+                            textAlign: TextAlign.center, style: TextStyle(color: Colors.white38, fontSize: 12))
+                        : const Text('Demo code: 1234 (real SMS OTP comes via Firebase, paid through Blaze)',
+                            textAlign: TextAlign.center, style: TextStyle(color: Colors.white38, fontSize: 12)),
                   ],
                 ),
               );

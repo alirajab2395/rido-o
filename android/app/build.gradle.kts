@@ -2,6 +2,11 @@ plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+    // Firebase (proper stack): after the Firebase project "Rido-O" exists
+    // and android/app/google-services.json is downloaded, uncomment this:
+    // id("com.google.gms.google-services")
+    // and add `id("com.google.gms.google-services") version "4.4.2" apply false`
+    // to the plugins block in android/settings.gradle.kts. See FIREBASE_SETUP.md.
 }
 
 android {
