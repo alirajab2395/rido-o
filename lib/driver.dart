@@ -1,5 +1,5 @@
 // Driver screens — locked designs, English only.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'models.dart';
 import 'widgets.dart';
 
@@ -96,7 +96,7 @@ class DriverShell extends StatelessWidget {
             child: InkWell(
               onTap: () {
                 s.regVehicle = e.key;
-                s.notifyListeners();
+                s.refresh();
               },
               child: Container(
                 padding: const EdgeInsets.all(14),
@@ -191,10 +191,10 @@ class DriverShell extends StatelessWidget {
               ),
               Switch(
                 value: me.online,
-                activeColor: const Color(yellow),
+                activeThumbColor: const Color(yellow),
                 onChanged: (v) {
                   me.online = v;
-                  s.notifyListeners();
+                  s.refresh();
                 },
               ),
               Text(me.online ? 'Online' : 'Offline', style: const TextStyle(fontWeight: FontWeight.bold)),

@@ -1,5 +1,5 @@
 // Passenger screens — locked designs, English only.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'models.dart';
 import 'widgets.dart';
 
@@ -109,7 +109,7 @@ class PassengerShell extends StatelessWidget {
                   _fareBtn(Icons.remove, () {
                     if (s.offeredFare > 50) {
                       s.offeredFare -= 10;
-                      s.notifyListeners();
+                      s.refresh();
                     }
                   }),
                   Padding(
@@ -125,7 +125,7 @@ class PassengerShell extends StatelessWidget {
                   ),
                   _fareBtn(Icons.add, () {
                     s.offeredFare += 10;
-                    s.notifyListeners();
+                    s.refresh();
                   }),
                 ],
               ),
@@ -134,10 +134,10 @@ class PassengerShell extends StatelessWidget {
                 children: [
                   Switch(
                     value: s.femaleOnly,
-                    activeColor: const Color(yellow),
+                    activeThumbColor: const Color(yellow),
                     onChanged: (v) {
                       s.femaleOnly = v;
-                      s.notifyListeners();
+                      s.refresh();
                     },
                   ),
                   const Text('Female driver only', style: TextStyle(fontSize: 15)),

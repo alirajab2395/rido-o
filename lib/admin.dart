@@ -1,5 +1,5 @@
 // Admin screens — locked designs, English only.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'models.dart';
 import 'widgets.dart';
 
@@ -176,7 +176,7 @@ class AdminShell extends StatelessWidget {
                                 labelStyle: TextStyle(color: sel ? Colors.black : Colors.white, fontWeight: FontWeight.bold),
                                 onSelected: (_) {
                                   d.type = v;
-                                  s.notifyListeners();
+                                  s.refresh();
                                 },
                               );
                             }).toList(),
@@ -282,23 +282,23 @@ class AdminShell extends StatelessWidget {
         const SizedBox(height: 16),
         _slider('Commission (%) — launch 0%, then 5–10%', s.commissionPct, 0, 20, (v) {
           s.commissionPct = v;
-          s.notifyListeners();
+          s.refresh();
         }),
         _slider('Surge (%)', s.surgePct.toDouble(), 0, 100, (v) {
           s.surgePct = v.round();
-          s.notifyListeners();
+          s.refresh();
         }),
         _slider('Search radius (km)', s.radiusKm, 1, 10, (v) {
           s.radiusKm = v;
-          s.notifyListeners();
+          s.refresh();
         }),
         _slider('Request expiry (minutes)', s.requestExpiryMin.toDouble(), 1, 10, (v) {
           s.requestExpiryMin = v.round();
-          s.notifyListeners();
+          s.refresh();
         }),
         _slider('Offer expiry (seconds)', s.offerExpirySec.toDouble(), 15, 120, (v) {
           s.offerExpirySec = v.round();
-          s.notifyListeners();
+          s.refresh();
         }),
         const SizedBox(height: 8),
         const Text('Fare formula', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),

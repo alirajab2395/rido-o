@@ -1,5 +1,5 @@
 // Shared widgets: dark map placeholder (no live Maps API key yet), buttons, cards.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'models.dart';
 
 class YellowButton extends StatelessWidget {

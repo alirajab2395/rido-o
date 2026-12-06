@@ -1,7 +1,7 @@
 // Rido-O — real Flutter app. English only. Black + yellow #FFC400.
 // Demo OTP code is 1234. Live Google Maps and real SMS OTP need the
 // Maps API key + Firebase phone auth (paid via Blaze) — not live yet.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'firebase_service.dart';
 import 'models.dart';
 import 'widgets.dart';

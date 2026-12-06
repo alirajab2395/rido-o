@@ -96,6 +96,13 @@ class AppState extends ChangeNotifier {
   int driverTab = 0; // 0 home, 1 radar, 2 earnings, 3 wallet, 4 menu
   int adminTab = 0; // 0 dashboard, 1 verify, 2 rides, 3 complaints, 4 settings
 
+  // Public way for UI code to re-render after mutating a field directly.
+  // (notifyListeners is protected in ChangeNotifier, so screens must not
+  // call it from outside the class.)
+  void refresh() {
+    notifyListeners();
+  }
+
   void go(String v) {
     view = v;
     notifyListeners();
