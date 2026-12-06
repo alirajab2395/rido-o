@@ -41,6 +41,15 @@ android {
             signingConfig = signingConfigs.getByName("debug")
         }
     }
+
+    // Release builds run Android Lint's "vital" check (lintVitalAnalyzeRelease),
+    // which crashes on this AGP/Kotlin combination with a lint-tooling bug
+    // (NoSuchMethodError in JavaDocParser while analysing firebase_core).
+    // That check is not needed to produce the APK, so it is disabled.
+    // `flutter analyze` still runs separately in CI and locally.
+    lint {
+        checkReleaseBuilds = false
+    }
 }
 
 kotlin {
