@@ -1,0 +1,19 @@
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+# Android
+local.properties
+*.jks
+*.keystore
+android/app/google-services.json
+# iOS (not used)
+ios/Flutter/Generated.xcconfig
+# Misc
+.DS_Store
+*.apk
+*.aab
