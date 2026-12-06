@@ -118,7 +118,7 @@ class _SplashScreenState extends State<SplashScreen> {
           children: [
             Image.asset('assets/logo.png', width: MediaQuery.of(context).size.width * 0.6),
             const SizedBox(height: 24),
-            const Text('Chakwal ki apni ride', style: TextStyle(color: Colors.white, fontSize: 18)),
+            const Text('Chakwal Ki Apni Ride', style: TextStyle(color: Colors.white, fontSize: 18)),
           ],
         ),
       ),
@@ -145,7 +145,7 @@ class RoleScreen extends StatelessWidget {
               const Text('Welcome to Rido-O', textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold)),
               const SizedBox(height: 8),
-              const Text('Chakwal ki apni ride', textAlign: TextAlign.center,
+              const Text('Chakwal Ki Apni Ride', textAlign: TextAlign.center,
                   style: TextStyle(color: Colors.white70, fontSize: 16)),
               const SizedBox(height: 60),
               YellowButton('I am a Rider', () {
