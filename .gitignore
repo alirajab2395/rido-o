@@ -17,3 +17,5 @@ ios/Flutter/Generated.xcconfig
 .DS_Store
 *.apk
 *.aab
+
+android/gradle.properties
